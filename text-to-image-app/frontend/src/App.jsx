@@ -45,6 +45,16 @@ function App() {
     }
   }
 
+  const handleDownload = () => {
+    if (!imageUrl) return;
+    const link = document.createElement('a');
+    link.href = imageUrl;
+    link.download = `imagination-${Date.now()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="app-container">
       <header className="header">
@@ -78,7 +88,12 @@ function App() {
             <div className="loader-text">Summoning pixels...</div>
           </div>
         ) : imageUrl ? (
-          <img src={imageUrl} alt="Generated result" className="generated-image" />
+          <div className="result-container">
+            <img src={imageUrl} alt="Generated result" className="generated-image" />
+            <button className="download-btn" onClick={handleDownload}>
+              Download Image
+            </button>
+          </div>
         ) : (
           <div className="empty-state">
              <span>✨ Enter a prompt above to start creating</span>
